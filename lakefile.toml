@@ -1,0 +1,6 @@
+name = "AriaAirlock"
+version = "0.1.0"
+defaultTargets = ["AriaAirlock"]
+
+[[lean_lib]]
+name = "AriaAirlock"

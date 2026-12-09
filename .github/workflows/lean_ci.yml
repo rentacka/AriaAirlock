@@ -1,0 +1,33 @@
+name: Lean 4 CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build AriaAirlock & verify axioms
+        run: |
+          lean --version
+          lake build
+
+      - name: Negative counterexample test (must fail)
+        run: |
+          if lake env lean AriaAirlock_NegTest.lean; then
+            echo "ERROR: Negative counterexample test unexpectedly passed!"
+            exit 1
+          else
+            echo "OK: Negative counterexample test rejected as expected."
+          fi
