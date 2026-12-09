@@ -1,5 +1,7 @@
 # AriaAirlock
 
+[![Lean 4 CI](https://github.com/rentacka/AriaAirlock/actions/workflows/lean_ci.yml/badge.svg)](https://github.com/rentacka/AriaAirlock/actions/workflows/lean_ci.yml)
+
 **Formal Verification of Hermetic GeGLU Airlock (v2.0) in Lean 4**  
 （`Hermetic GeGLU Airlock` 防音室アーキテクチャの 4 大コア数理定理を Lean 4 で形式証明した、外部依存ゼロ・`sorryAx` ゼロの軽量パッケージ）
 
